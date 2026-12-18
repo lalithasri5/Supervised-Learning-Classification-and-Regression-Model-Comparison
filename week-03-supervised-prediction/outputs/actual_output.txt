@@ -1,0 +1,28 @@
+WEEK 03 - SUPERVISED PREDICTION COMPARISON
+
+CLASSIFICATION (Wine dataset)
+Rows: train=142, held-out=36
+Validation (5-fold accuracy):
+  Logistic Regression: 0.9931 +/- 0.0138
+  SVM (RBF): 0.9862 +/- 0.0276
+  KNN (k=5): 0.9650 +/- 0.0378
+Selected: Logistic Regression
+Held-out accuracy: 0.9722
+
+REGRESSION (synthetic delivery data)
+Rows: development=18, held-out=6
+Held-out metrics:
+  Linear Regression: MAE=0.611, RMSE=0.738, R2=0.985
+  Polynomial Regression (degree=2): MAE=0.980, RMSE=1.396, R2=0.946
+  Dummy mean baseline: MAE=9.272, RMSE=11.063, R2=-2.361
+
+Best RMSE model: Linear Regression
+One-row prediction: 35.80 minutes
+
+TEST CASES:
+  REG-01 PASS: prediction=35.80 minutes; output_count=1
+  REG-02 PASS: ValueError: Input must contain at least one delivery row.
+  REG-03 PASS: ValueError: Delivery inputs cannot contain negative values.
+
+Observation: classification predicts a discrete wine category, while regression estimates
+a continuous delivery time. Results describe only these teaching datasets, not a real store.

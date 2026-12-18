@@ -1,0 +1,7 @@
+mean validation MAE 66.58
+linear validation MAE 45.59
+quadratic validation MAE 50.07
+dummy validation macro F1 0.169
+logistic validation macro F1 0.963
+knn validation macro F1 0.945
+svm validation macro F1 0.954

@@ -1,0 +1,4 @@
+Input shape: (2, 1)
+Predictions: [15. 17.]
+Coefficient: [2.]
+Intercept: 5.0

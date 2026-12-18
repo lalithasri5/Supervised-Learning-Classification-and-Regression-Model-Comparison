@@ -1,0 +1,9 @@
+actual_class,predicted_class,correct
+class_0,class_0,True
+class_2,class_1,False
+class_0,class_0,True
+class_1,class_1,True
+class_1,class_1,True
+class_0,class_0,True
+class_0,class_0,True
+class_1,class_1,True

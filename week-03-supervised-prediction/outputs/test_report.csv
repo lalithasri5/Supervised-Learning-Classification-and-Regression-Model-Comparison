@@ -1,0 +1,4 @@
+case_id,input,expected_behavior,actual_behavior,result
+REG-01,"one row: [4.0, 2.0, 8.0]",one numeric prediction,prediction=35.80 minutes; output_count=1,PASS
+REG-02,[],empty input raises ValueError,ValueError: Input must contain at least one delivery row.,PASS
+REG-03,"[[-1, 2, 8]]",negative input raises ValueError,ValueError: Delivery inputs cannot contain negative values.,PASS

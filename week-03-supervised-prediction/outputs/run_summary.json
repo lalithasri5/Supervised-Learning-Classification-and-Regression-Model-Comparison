@@ -1,0 +1,193 @@
+{
+  "plan": {
+    "input": "Built-in Wine data plus a generated 24-row delivery dataset",
+    "expected_output": "Wine category predictions and numeric delivery-time estimates",
+    "order": [
+      "load/generate data",
+      "split data",
+      "validate classifiers on development folds",
+      "evaluate selected classifier on held-out data",
+      "compare regression baselines",
+      "run boundary tests",
+      "save CSV and JSON evidence"
+    ],
+    "dependencies": [
+      "Python 3.9+",
+      "numpy",
+      "pandas",
+      "scikit-learn"
+    ]
+  },
+  "classification": {
+    "dataset": "scikit-learn built-in Wine dataset",
+    "features": [
+      "alcohol",
+      "malic_acid",
+      "ash",
+      "alcalinity_of_ash",
+      "magnesium",
+      "total_phenols",
+      "flavanoids",
+      "nonflavanoid_phenols",
+      "proanthocyanins",
+      "color_intensity",
+      "hue",
+      "od280/od315_of_diluted_wines",
+      "proline"
+    ],
+    "target": "wine cultivar category (0, 1, 2)",
+    "train_rows": 142,
+    "heldout_rows": 36,
+    "validation": [
+      {
+        "model": "Logistic Regression",
+        "cv_accuracy_mean": 0.993103448275862,
+        "cv_accuracy_std": 0.013793103448275846
+      },
+      {
+        "model": "SVM (RBF)",
+        "cv_accuracy_mean": 0.9862068965517242,
+        "cv_accuracy_std": 0.027586206896551738
+      },
+      {
+        "model": "KNN (k=5)",
+        "cv_accuracy_mean": 0.9650246305418719,
+        "cv_accuracy_std": 0.037778787284229204
+      }
+    ],
+    "selected_model": "Logistic Regression",
+    "heldout_accuracy": 0.9722222222222222,
+    "heldout_classification_report": {
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "class_1": {
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.9655172413793104,
+        "support": 14.0
+      },
+      "class_2": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 10.0
+      },
+      "accuracy": 0.9722222222222222,
+      "macro avg": {
+        "precision": 0.9777777777777779,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9709618874773139,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.974074074074074,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.9719701552732407,
+        "support": 36.0
+      }
+    },
+    "heldout_example_rows": [
+      {
+        "actual_class": "class_0",
+        "predicted_class": "class_0",
+        "correct": true
+      },
+      {
+        "actual_class": "class_2",
+        "predicted_class": "class_1",
+        "correct": false
+      },
+      {
+        "actual_class": "class_0",
+        "predicted_class": "class_0",
+        "correct": true
+      },
+      {
+        "actual_class": "class_1",
+        "predicted_class": "class_1",
+        "correct": true
+      },
+      {
+        "actual_class": "class_1",
+        "predicted_class": "class_1",
+        "correct": true
+      },
+      {
+        "actual_class": "class_0",
+        "predicted_class": "class_0",
+        "correct": true
+      },
+      {
+        "actual_class": "class_0",
+        "predicted_class": "class_0",
+        "correct": true
+      },
+      {
+        "actual_class": "class_1",
+        "predicted_class": "class_1",
+        "correct": true
+      }
+    ]
+  },
+  "regression": {
+    "dataset": "24 self-created fictional delivery records",
+    "features": [
+      "distance_km",
+      "traffic_level",
+      "preparation_minutes"
+    ],
+    "target": "delivery time in minutes (continuous numeric value)",
+    "development_rows": 18,
+    "heldout_rows": 6,
+    "same_heldout_rows_for_all_models": true,
+    "comparison": [
+      {
+        "model": "Linear Regression",
+        "heldout_MAE_minutes": 0.6111934229167714,
+        "heldout_RMSE_minutes": 0.7376108398472079,
+        "heldout_R2": 0.985059744930348
+      },
+      {
+        "model": "Polynomial Regression (degree=2)",
+        "heldout_MAE_minutes": 0.9804534461084421,
+        "heldout_RMSE_minutes": 1.3959676802141037,
+        "heldout_R2": 0.9464876333939594
+      },
+      {
+        "model": "Dummy mean baseline",
+        "heldout_MAE_minutes": 9.272496760247593,
+        "heldout_RMSE_minutes": 11.063252646063974,
+        "heldout_R2": -2.361004483235172
+      }
+    ],
+    "selected_by_lowest_heldout_RMSE_for_demonstration": "Linear Regression",
+    "single_row_prediction_minutes": 35.79929085362991,
+    "test_cases": [
+      {
+        "case_id": "REG-01",
+        "input": "one row: [4.0, 2.0, 8.0]",
+        "expected_behavior": "one numeric prediction",
+        "actual_behavior": "prediction=35.80 minutes; output_count=1",
+        "result": "PASS"
+      },
+      {
+        "case_id": "REG-02",
+        "input": "[]",
+        "expected_behavior": "empty input raises ValueError",
+        "actual_behavior": "ValueError: Input must contain at least one delivery row.",
+        "result": "PASS"
+      },
+      {
+        "case_id": "REG-03",
+        "input": "[[-1, 2, 8]]",
+        "expected_behavior": "negative input raises ValueError",
+        "actual_behavior": "ValueError: Delivery inputs cannot contain negative values.",
+        "result": "PASS"
+      }
+    ]
+  }
+}
